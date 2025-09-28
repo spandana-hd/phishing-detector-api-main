@@ -1,116 +1,150 @@
-<<<<<<< HEAD
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
 
-/* Background and app styling */
-.app-background {
-  background-color: #ffffff; /* FULL WHITE */
-  min-height: 100vh;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: #0d1117;
+  color: #fff;
 }
 
-/* Navbar */
-.appbar {
-  background-color: #ffffff;
-  color: #1976d2;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+.App header {
+  background: #0b0c10;
+  padding: 1rem 2rem;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
-/* Main container */
-.container {
-  max-width: 1200px;
-  margin: 20px auto;
+.stats-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+  padding: 1rem 2rem;
 }
 
-/* Card sections */
-.card-section {
-  background-color: #ffffff;
-  padding: 25px;
+.card {
+  background: #161b22;
   border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255,255,255,0.05);
 }
 
-/* Result card */
-.result-card {
-  margin-top: 20px;
-  background-color: #f9f9f9;
+.card:hover {
+  transform: translateY(-5px) scale(1.03);
+  box-shadow: 0 6px 20px rgba(255,255,255,0.15);
 }
 
-/* Prediction text colors */
-.phishing-text {
-  color: #d32f2f;
-  font-weight: bold;
+.icon {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  animation: float 2s ease-in-out infinite;
 }
 
-.legit-text {
-  color: #2e7d32;
-  font-weight: bold;
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
-/* TextFields */
-.MuiTextField-root {
-  margin-bottom: 15px;
+.email-form {
+  padding: 1rem 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-start;
 }
 
-/* Buttons */
-.MuiButton-contained {
-  background-color: #1976d2;
+.email-form textarea,
+.email-form input {
+  flex: 1 1 300px;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #0d1117;
+  color: #fff;
 }
 
-.MuiButton-contained:hover {
-  background-color: #115293;
+.email-form textarea {
+  min-height: 80px;
+  resize: none;
 }
 
-/* Table styling */
-table {
+.email-form button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: #238636;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.email-form button:hover {
+  background: #2ea043;
+  transform: scale(1.05);
+}
+
+.result {
+  flex-basis: 100%;
+  margin-top: 1rem;
+  padding: 0.5rem 1rem;
+  background: #161b22;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+.trend-chart {
+  padding: 1rem 2rem;
+  background: #0d1117;
+  border-radius: 12px;
+  margin: 1rem 2rem;
+  height: 250px;
+}
+
+.history {
+  padding: 1rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.history table {
   width: 100%;
   border-collapse: collapse;
-  margin-top: 15px;
 }
 
-th, td {
-  border: 1px solid #e0e0e0;
-  padding: 10px;
-  text-align: center;
+.history th, .history td {
+  padding: 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 0.9rem;
 }
 
-th {
-  background-color: #f2f2f2;
-=======
-.App {
-  text-align: center;
+.history th {
+  color: #58a6ff;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.history tbody tr:hover {
+  background: rgba(88, 166, 255, 0.05);
+  transition: background 0.3s ease;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .stats-cards {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
   }
-}
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
-}
-
-.App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+  .trend-chart {
+    margin: 1rem;
+    height: 200px;
   }
-  to {
-    transform: rotate(360deg);
+
+  .email-form {
+    padding: 1rem;
   }
->>>>>>> cd7b4de2c825b18386b879087938c5f72947fda6
+
+  .email-form textarea, .email-form input {
+    flex: 1 1 100%;
+  }
 }

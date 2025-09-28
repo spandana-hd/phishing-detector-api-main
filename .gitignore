@@ -1,0 +1,17 @@
+# Node modules
+/node_modules
+/frontend/node_modules
+/backend/.venv
+/backend/__pycache__
+
+# Build folders
+/frontend/build
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+
+# Environment files
+*.env
